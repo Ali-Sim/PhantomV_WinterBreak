@@ -1,5 +1,4 @@
-using System.Xml.Serialization;
-using UnityEditor.Experimental.GraphView;
+
 using UnityEngine;
 
 public class ArenaSimulator : MonoBehaviour
@@ -80,45 +79,39 @@ public class ArenaSimulator : MonoBehaviour
         for (int round = 1; round <= 5; round++)
         {
             if (GameOver) { break; }
+               
+                int playerAction = ChoosePlayerAction(energy);
 
-            
-            for (int turn = 1; turn <= 2; turn++)
-            {
-                if (turn == 1) 
+                switch (playerAction)
                 {
-                    int playerAction = ChoosePlayerAction(energy);
+                    case 0:
+                        Recover(recoveredEnergy);
+                        Debug.Log("Recovering Energy");
+                        Debug.Log("Enemy Health: " + enemyHealth);
+                        Debug.Log("Energy: " + energy);
+                        break;
 
-                    switch (playerAction)
-                    {
-                        case 0:
-                            Recover(recoveredEnergy);
-                            Debug.Log("Recovering Energy");
-                            Debug.Log("Enemy Health: " + enemyHealth);
-                            Debug.Log("Energy: " + energy);
-                            continue;
+                    case 1:
+                        Debug.Log("Predicted Enemy Health After Attack: " + PredictDamage(enemyHealth, lightAttackDamage));
+                        ExpendEnergy(energyCost);
+                        PerformLighAttack(lightAttackDamage);
+                        Debug.Log("Enemy Health: " + enemyHealth);
+                        Debug.Log("Energy: " + energy);
+                        break;
 
-                        case 1:
-                            Debug.Log("Predicted Enemy Health After Attack: " + PredictDamage(enemyHealth, lightAttackDamage));
-                            ExpendEnergy(energyCost);
-                            PerformLighAttack(lightAttackDamage);
-                            Debug.Log("Enemy Health: " + enemyHealth);
-                            Debug.Log("Energy: " + energy);
-                            continue;
-
-                        case 2:
-                            Debug.Log("Predicted Enemy Health After Attack: " + PredictDamage(enemyHealth, chargedAttackDamage * 2));
-                            ExpendEnergy(energyCost * energyCostMultiplier);
-                            PerformHeavyAttack(chargedAttackDamage);
-                            Debug.Log("Enemy Health: " + enemyHealth);
-                            Debug.Log("Remaing Energy After Attack: " + energy);
-                            continue;
-                    }
-
-                  
+                    case 2:
+                        Debug.Log("Predicted Enemy Health After Attack: " + PredictDamage(enemyHealth, chargedAttackDamage * 2));
+                        ExpendEnergy(energyCost * energyCostMultiplier);
+                        PerformHeavyAttack(chargedAttackDamage);
+                        Debug.Log("Enemy Health: " + enemyHealth);
+                        Debug.Log("Remaing Energy After Attack: " + energy);
+                        break;
 
                 }
 
-                else if (turn == 2 && enemyHealth > 0)
+
+
+                if (enemyHealth > 0)
                 {
                     playerHealth -= 12;
                     if (playerHealth <= 0) {  playerHealth = 0; Debug.Log("Player Defeated!!"); GameOver = true; break; }
@@ -132,10 +125,8 @@ public class ArenaSimulator : MonoBehaviour
                     GameOver = true;
                     break; 
                 }
-                
-            }
 
-            if (!GameOver) { energy += 5; }
+            if (!GameOver) { Recover(5); }
             Debug.Log("Round Complete!");
             Debug.Log("Player Health: " + playerHealth);
             Debug.Log("Enemy Health: " + enemyHealth);
