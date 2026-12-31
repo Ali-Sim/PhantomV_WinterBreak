@@ -160,17 +160,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 963040603}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61a4471bdbc2f6243b92a368e83c8ded, type: 3}
+  m_Script: {fileID: 11500000, guid: 0cdc59bd6f7235d40adf62aa7c15ae71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArenaSimulator
-  playerHealth: 100
-  energy: 60
-  enemyHealth: 90
-  energyCost: 10
-  lightAttackDamage: 15
-  chargedAttackDamage: 20
-  energyCostMultiplier: 3
-  recoveredEnergy: 15
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyGroupManager
+  enemyHealth: 640000001e000000000000004b0000000f000000i
 --- !u!1 &1272819309
 GameObject:
   m_ObjectHideFlags: 0
