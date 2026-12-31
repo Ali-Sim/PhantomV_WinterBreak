@@ -163,7 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cdc59bd6f7235d40adf62aa7c15ae71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyGroupManager
-  enemyHealth: 640000001e000000000000004b0000000f000000i
+  enemyHealth: 14000000190000000500000000000000i
 --- !u!1 &1272819309
 GameObject:
   m_ObjectHideFlags: 0
